@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MilletPure — Ancient Grain, Modern Nourishment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #F7F2E8;
+      --warm-white: #FDFAF4;
+      --grain: #C8A96E;
+      --grain-dark: #8B6914;
+      --earth: #3D2B1F;
+      --sage: #6B7C5C;
+      --sage-light: #A8B89A;
+      --rust: #B85C38;
+      --text: #2A1E14;
+      --muted: #7A6B5A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--warm-white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ——— NOISE TEXTURE OVERLAY ——— */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ——— NAV ——— */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(253, 250, 244, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 169, 110, 0.2);
+      transition: box-shadow 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--earth);
+    }
+
+    .nav-logo span { color: var(--grain); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--grain-dark); }
+
+    .nav-cta {
+      background: var(--earth);
+      color: var(--cream) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+    }
+
+    .nav-cta:hover { background: var(--grain-dark); color: var(--cream) !important; }
+
+    /* ——— HERO ——— */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 6rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(200, 169, 110, 0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 60% at 10% 80%, rgba(107, 124, 92, 0.08) 0%, transparent 60%);
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(107, 124, 92, 0.12);
+      border: 1px solid var(--sage-light);
+      color: var(--sage);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-badge::before { content: '✦'; font-size: 0.65rem; }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--earth);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--grain);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--earth);
+      color: var(--cream);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--grain-dark); transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: var(--earth);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.02em;
+      transition: gap 0.2s;
+    }
+
+    .btn-ghost:hover { gap: 0.8rem; }
+    .btn-ghost::after { content: '→'; }
+
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    /* ——— Millet Flour Illustration ——— */
+    .flour-bowl {
+      position: relative;
+      width: 420px;
+      height: 420px;
+    }
+
+    .bowl-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 30px 60px rgba(61, 43, 31, 0.15));
+    }
+
+    .floating-tags {
+      position: absolute;
+      inset: 0;
+    }
+
+    .tag {
+      position: absolute;
+      background: white;
+      border: 1px solid rgba(200, 169, 110, 0.3);
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--earth);
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .tag:nth-child(1) { top: 5%; left: -10%; animation-delay: 0s; }
+    .tag:nth-child(2) { top: 15%; right: -5%; animation-delay: 1s; }
+    .tag:nth-child(3) { bottom: 25%; left: -12%; animation-delay: 2s; }
+    .tag:nth-child(4) { bottom: 8%; right: 5%; animation-delay: 0.5s; }
+
+    .tag-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ——— TRUST STRIP ——— */
+    .trust-strip {
+      background: var(--earth);
+      padding: 1.2rem 4rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: rgba(247, 242, 232, 0.8);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .trust-icon {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* ——— WHY SECTION ——— */
+    .why-section {
+      padding: 7rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grain);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--earth);
+      max-width: 600px;
+      margin-bottom: 1rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--grain); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .comparison-card {
+      background: var(--cream);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 169, 110, 0.2);
+    }
+
+    .comparison-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .comp-col {
+      padding: 1.2rem 1.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .comp-col.millet {
+      background: var(--earth);
+      color: var(--grain);
+    }
+
+    .comp-col.wheat {
+      background: #E8E0D4;
+      color: var(--muted);
+    }
+
+    .comparison-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(200, 169, 110, 0.15);
+    }
+
+    .comp-cell {
+      padding: 1rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .comp-cell.millet-cell {
+      background: rgba(61, 43, 31, 0.03);
+      color: var(--earth);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .comp-cell.millet-cell::before { content: '✓'; color: var(--sage); font-weight: 700; }
+
+    .comp-cell.wheat-cell {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .benefit-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all 0.5s ease;
+    }
+
+    .benefit-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cream);
+      border: 1px solid rgba(200, 169, 110, 0.3);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .benefit-text h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--earth);
+      margin-bottom: 0.3rem;
+    }
+
+    .benefit-text p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ——— PRODUCTS ——— */
+    .products-section {
+      background: var(--cream);
+      padding: 7rem 4rem;
+    }
+
+    .products-inner { max-width: 1200px; margin: 0 auto; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .product-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(200, 169, 110, 0.2);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(61, 43, 31, 0.1);
+    }
+
+    .product-img {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img svg { transition: transform 0.4s; }
+    .product-card:hover .product-img svg { transform: scale(1.05); }
+
+    .product-body { padding: 1.5rem; }
+
+    .product-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--earth);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(200, 169, 110, 0.15);
+      padding-top: 1rem;
+    }
+
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--earth);
+    }
+
+    .product-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .add-btn {
+      background: var(--earth);
+      color: var(--cream);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .add-btn:hover { background: var(--grain-dark); }
+
+    /* ——— GLUTEN FREE BANNER ——— */
+    .gluten-banner {
+      padding: 5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gluten-banner-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(107, 124, 92, 0.08) 0%, rgba(200, 169, 110, 0.1) 100%);
+    }
+
+    .gluten-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+
+    .gluten-badge {
+      display: inline-block;
+      background: var(--sage);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.5rem;
+      border-radius: 30px;
+      margin-bottom: 2rem;
+    }
+
+    .gluten-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--earth);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .gluten-title em { font-style: italic; color: var(--sage); }
+
+    .gluten-text {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .gluten-stats {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--grain-dark);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.3rem;
+    }
+
+    /* ——— TESTIMONIALS ——— */
+    .testimonials {
+      padding: 6rem 4rem;
+      background: var(--earth);
+    }
+
+    .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+
+    .testimonials .section-label { color: var(--grain); }
+
+    .testimonials .section-title { color: var(--cream); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200, 169, 110, 0.2);
+      border-radius: 4px;
+      padding: 2rem;
+    }
+
+    .stars {
+      color: var(--grain);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(247, 242, 232, 0.85);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--grain);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--earth);
+    }
+
+    .reviewer-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .reviewer-location {
+      font-size: 0.78rem;
+      color: rgba(247, 242, 232, 0.5);
+    }
+
+    /* ——— HOW IT WORKS ——— */
+    .how-section {
+      padding: 7rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .step-card {
+      text-align: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+
+    .step-card::after {
+      content: '→';
+      position: absolute;
+      right: -1.2rem;
+      top: 2.5rem;
+      font-size: 1.5rem;
+      color: rgba(200, 169, 110, 0.3);
+    }
+
+    .step-card:last-child::after { display: none; }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(200, 169, 110, 0.25);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--earth);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ——— CTA SECTION ——— */
+    .cta-section {
+      background: var(--cream);
+      padding: 6rem 4rem;
+      text-align: center;
+    }
+
+    .cta-inner { max-width: 680px; margin: 0 auto; }
+
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--earth);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .cta-title em { font-style: italic; color: var(--grain); }
+
+    .cta-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .email-form {
+      display: flex;
+      gap: 0;
+      max-width: 440px;
+      margin: 0 auto 1rem;
+      border: 1px solid rgba(200, 169, 110, 0.4);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .email-input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: none;
+      outline: none;
+      background: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .email-input::placeholder { color: var(--muted); }
+
+    .email-submit {
+      background: var(--earth);
+      color: var(--cream);
+      border: none;
+      padding: 0.9rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .email-submit:hover { background: var(--grain-dark); }
+
+    /* ——— FOOTER ——— */
+    footer {
+      background: var(--earth);
+      padding: 3rem 4rem;
+      color: rgba(247, 242, 232, 0.6);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .footer-logo span { color: var(--grain); }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(247, 242, 232, 0.5);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--grain); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      opacity: 0.4;
+    }
+
+    /* ——— ANIMATIONS ——— */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ——— RESPONSIVE ——— */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 5rem 2rem 3rem; text-align: center; }
+      .hero-subtitle { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { margin-top: 2rem; }
+      .flour-bowl { width: 300px; height: 300px; }
+      .why-grid, .products-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .trust-strip, .gluten-stats { gap: 1.5rem; }
+      .testimonials, .why-section, .products-section, .gluten-banner, .how-section, .cta-section, footer { padding-left: 2rem; padding-right: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Millet<span>Pure</span></div>
+  <ul class="nav-links">
+    <li><a href="#why">Why Millet</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#products" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">100% Gluten-Free &nbsp;·&nbsp; Ancient Grain Goodness</div>
+    <h1 class="hero-title">
+      Not just flour.<br/>
+      <em>Nourishment</em> in<br/>
+      every grain.
+    </h1>
+    <p class="hero-subtitle">
+      MilletPure brings you stone-milled millet flour that's naturally gluten-free, packed with minerals, and kinder to your gut — everything wheat flour never was.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop Millet Flour</a>
+      <a href="#why" class="btn-ghost">Why Millet</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="flour-bowl">
+      <svg class="bowl-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Decorative circle -->
+        <circle cx="200" cy="200" r="185" fill="rgba(200,169,110,0.06)" stroke="rgba(200,169,110,0.15)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="155" fill="rgba(200,169,110,0.04)" stroke="rgba(200,169,110,0.1)" stroke-width="1" stroke-dasharray="4 6"/>
+
+        <!-- Bowl shadow -->
+        <ellipse cx="200" cy="300" rx="110" ry="18" fill="rgba(61,43,31,0.1)"/>
+
+        <!-- Bowl body -->
+        <path d="M 95 200 Q 100 295 200 295 Q 300 295 305 200" fill="#F7F2E8" stroke="#C8A96E" stroke-width="1.5"/>
+        <path d="M 95 200 Q 100 295 200 295 Q 300 295 305 200" fill="url(#bowlGrad)"/>
+
+        <!-- Bowl rim -->
+        <ellipse cx="200" cy="200" rx="105" ry="22" fill="#EFE7D5" stroke="#C8A96E" stroke-width="1.5"/>
+        <ellipse cx="200" cy="200" rx="98" ry="17" fill="#F7F2E8"/>
+
+        <!-- Flour mound inside bowl -->
+        <ellipse cx="200" cy="205" rx="80" ry="18" fill="url(#flourGrad)" opacity="0.9"/>
+        <path d="M 128 198 Q 160 175 200 170 Q 240 175 272 198" fill="url(#flourTop)" stroke="none"/>
+
+        <!-- Flour spill/dust effect -->
+        <ellipse cx="200" cy="168" rx="72" ry="12" fill="rgba(247,242,232,0.9)"/>
+
+        <!-- Falling flour particles -->
+        <circle cx="170" cy="135" r="3" fill="rgba(200,169,110,0.4)"/>
+        <circle cx="195" cy="125" r="2" fill="rgba(200,169,110,0.3)"/>
+        <circle cx="220" cy="130" r="3.5" fill="rgba(200,169,110,0.35)"/>
+        <circle cx="240" cy="118" r="2" fill="rgba(200,169,110,0.25)"/>
+        <circle cx="158" cy="120" r="2.5" fill="rgba(200,169,110,0.3)"/>
+
+        <!-- Spoon -->
+        <path d="M 255 135 Q 270 125 278 118 Q 286 110 282 104 Q 278 98 270 102 Q 262 106 255 118 L 258 135 Z" fill="#D4A843" stroke="#B8922A" stroke-width="1"/>
+        <path d="M 258 135 L 230 185 Q 227 190 230 193 Q 233 196 237 193 L 265 142" fill="#E8C060" stroke="#C8A030" stroke-width="1"/>
+
+        <!-- Wheat stalk decoration left -->
+        <path d="M 108 230 Q 115 200 120 170 Q 122 155 118 145" stroke="#8B6914" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="113" cy="165" rx="7" ry="12" fill="rgba(139,105,20,0.3)" transform="rotate(-20 113 165)"/>
+        <ellipse cx="122" cy="155" rx="7" ry="11" fill="rgba(139,105,20,0.25)" transform="rotate(10 122 155)"/>
+
+        <!-- Millet grain decorations -->
+        <ellipse cx="155" cy="115" rx="4" ry="6" fill="#C8A96E" transform="rotate(-15 155 115)"/>
+        <ellipse cx="165" cy="108" rx="3.5" ry="5.5" fill="#B8922A" transform="rotate(10 165 108)"/>
+        <ellipse cx="245" cy="110" rx="4" ry="6" fill="#C8A96E" transform="rotate(15 245 110)"/>
+        <ellipse cx="235" cy="103" rx="3" ry="5" fill="#B8922A" transform="rotate(-5 235 103)"/>
+
+        <!-- Gradients -->
+        <defs>
+          <linearGradient id="bowlGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(200,169,110,0.1)"/>
+            <stop offset="100%" stop-color="rgba(139,105,20,0.05)"/>
+          </linearGradient>
+          <linearGradient id="flourGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F7F2E8"/>
+            <stop offset="100%" stop-color="#EFE7D5"/>
+          </linearGradient>
+          <radialGradient id="flourTop" cx="50%" cy="30%">
+            <stop offset="0%" stop-color="white" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#F0E8D5" stop-opacity="0.7"/>
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <!-- Floating tags -->
+      <div class="floating-tags">
+        <div class="tag"><span class="tag-dot" style="background:#6B7C5C"></span> Gluten-Free</div>
+        <div class="tag"><span class="tag-dot" style="background:#C8A96E"></span> High Fibre</div>
+        <div class="tag"><span class="tag-dot" style="background:#B85C38"></span> Low Glycaemic</div>
+        <div class="tag"><span class="tag-dot" style="background:#8B6914"></span> Iron Rich</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><span class="trust-icon">🌾</span>Stone-Milled</div>
+  <div class="trust-item"><span class="trust-icon">✦</span>100% Gluten-Free</div>
+  <div class="trust-item"><span class="trust-icon">🚚</span>Ships Pan-India</div>
+  <div class="trust-item"><span class="trust-icon">♻️</span>Eco Packaging</div>
+  <div class="trust-item"><span class="trust-icon">🌿</span>No Additives</div>
+</div>
+
+<!-- WHY MILLET -->
+<section class="why-section" id="why">
+  <div class="section-label">The Case for Millet</div>
+  <h2 class="section-title">Why switch from wheat to <em>millet?</em></h2>
+
+  <div class="why-grid">
+    <div class="comparison-card">
+      <div class="comparison-header">
+        <div class="comp-col millet">MilletPure Flour</div>
+        <div class="comp-col wheat">Regular Wheat</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comp-cell millet-cell">Naturally Gluten-Free</div>
+        <div class="comp-cell wheat-cell">Contains Gluten</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comp-cell millet-cell">Low Glycaemic Index (~54)</div>
+        <div class="comp-cell wheat-cell">High GI (~70+)</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comp-cell millet-cell">Rich in Iron & Magnesium</div>
+        <div class="comp-cell wheat-cell">Low Micronutrients</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comp-cell millet-cell">High Dietary Fibre (8–9g)</div>
+        <div class="comp-cell wheat-cell">Moderate Fibre (2–3g)</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comp-cell millet-cell">Alkaline & Gut-Friendly</div>
+        <div class="comp-cell wheat-cell">Can cause Bloating</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comp-cell millet-cell">No Pesticide Residue</div>
+        <div class="comp-cell wheat-cell">Often Processed</div>
+      </div>
+    </div>
+
+    <div class="benefits-list">
+      <div class="benefit-item">
+        <div class="benefit-icon">🩺</div>
+        <div class="benefit-text">
+          <h4>Diabetic-Friendly</h4>
+          <p>Millet flour's low glycaemic index helps regulate blood sugar levels — a natural ally for those managing diabetes or pre-diabetes.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🌿</div>
+        <div class="benefit-text">
+          <h4>Gut-Healing Properties</h4>
+          <p>Unlike gluten-heavy wheat, millet is alkaline-forming and high in prebiotic fibre, promoting a healthier digestive microbiome.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">💪</div>
+        <div class="benefit-text">
+          <h4>Mineral Powerhouse</h4>
+          <p>Naturally abundant in iron, calcium, phosphorus, and B-vitamins — nutrients essential for energy, bones, and immune function.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🌾</div>
+        <div class="benefit-text">
+          <h4>Ancient Grain, Zero Processing</h4>
+          <p>Stone-milled the traditional way, preserving every nutrient. No bleaching, no additives, no compromise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-inner">
+    <div class="section-label">Our Products</div>
+    <h2 class="section-title">Choose your <em>grain</em></h2>
+
+    <div class="products-grid">
+      <!-- Finger Millet -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg, #F2EAD8, #E8DCC8)">
+          <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+            <ellipse cx="80" cy="105" rx="60" ry="18" fill="rgba(61,43,31,0.08)"/>
+            <rect x="48" y="55" width="64" height="65" rx="8" fill="#C8A96E" opacity="0.9"/>
+            <rect x="52" y="59" width="56" height="57" rx="6" fill="#D4B87E"/>
+            <text x="80" y="93" text-anchor="middle" fill="#3D2B1F" font-size="26" font-family="serif">🌾</text>
+            <rect x="58" y="44" width="44" height="14" rx="4" fill="#8B6914"/>
+            <text x="80" y="55" text-anchor="middle" fill="#F7F2E8" font-size="8" font-family="sans-serif" font-weight="600" letter-spacing="1">500g</text>
+          </svg>
+        </div>
+        <div class="product-body">
+          <div class="product-tag">Finger Millet · Ragi</div>
+          <div class="product-name">Ragi Stone-Milled Flour</div>
+          <div class="product-desc">Calcium-rich finger millet flour — perfect for rotis, porridges, and bakes. Nutty, earthy, and deeply nourishing.</div>
+          <div class="product-footer">
+            <div class="product-price">₹149 <span>/ 500g</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pearl Millet -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg, #EAF0E4, #D8E4CF)">
+          <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+            <ellipse cx="80" cy="105" rx="60" ry="18" fill="rgba(61,43,31,0.08)"/>
+            <rect x="48" y="55" width="64" height="65" rx="8" fill="#8FA87E" opacity="0.9"/>
+            <rect x="52" y="59" width="56" height="57" rx="6" fill="#9EBA8C"/>
+            <text x="80" y="93" text-anchor="middle" fill="white" font-size="26" font-family="serif">🌿</text>
+            <rect x="58" y="44" width="44" height="14" rx="4" fill="#6B7C5C"/>
+            <text x="80" y="55" text-anchor="middle" fill="#F7F2E8" font-size="8" font-family="sans-serif" font-weight="600" letter-spacing="1">1 KG</text>
+          </svg>
+        </div>
+        <div class="product-body">
+          <div class="product-tag">Pearl Millet · Bajra · Best Seller</div>
+          <div class="product-name">Bajra Flour — 1 kg Pack</div>
+          <div class="product-desc">Iron-rich bajra flour for traditional bajra rotis, khichdi, and gluten-free breads. High protein, high energy.</div>
+          <div class="product-footer">
+            <div class="product-price">₹229 <span>/ 1 kg</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foxtail Millet -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg, #F5ECE0, #EDD9C2)">
+          <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+            <ellipse cx="80" cy="105" rx="60" ry="18" fill="rgba(61,43,31,0.08)"/>
+            <rect x="48" y="55" width="64" height="65" rx="8" fill="#B85C38" opacity="0.85"/>
+            <rect x="52" y="59" width="56" height="57" rx="6" fill="#C96A44"/>
+            <text x="80" y="93" text-anchor="middle" fill="white" font-size="26" font-family="serif">🍂</text>
+            <rect x="58" y="44" width="44" height="14" rx="4" fill="#8B3A20"/>
+            <text x="80" y="55" text-anchor="middle" fill="#F7F2E8" font-size="8" font-family="sans-serif" font-weight="600" letter-spacing="1">500g</text>
+          </svg>
+        </div>
+        <div class="product-body">
+          <div class="product-tag">Foxtail Millet · Kangni</div>
+          <div class="product-name">Foxtail Millet Flour</div>
+          <div class="product-desc">Lightly golden flour with a subtle sweetness. Ideal for pancakes, dosas, and healthy baking. Gut-friendly and low GI.</div>
+          <div class="product-footer">
+            <div class="product-price">₹179 <span>/ 500g</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLUTEN FREE BANNER -->
+<section class="gluten-banner">
+  <div class="gluten-banner-bg"></div>
+  <div class="gluten-content">
+    <div class="gluten-badge">✦ 100% Gluten-Free Certified</div>
+    <h2 class="gluten-title">
+      Your gut deserves<br/>
+      to feel <em>this good.</em>
+    </h2>
+    <p class="gluten-text">
+      Millet is one of nature's most complete gluten-free grains. Unlike processed gluten-free alternatives loaded with starches and gums, MilletPure is whole grain — nothing added, nothing removed.
+    </p>
+    <div class="gluten-stats">
+      <div class="stat-item">
+        <div class="stat-number">0g</div>
+        <div class="stat-label">Gluten</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">54</div>
+        <div class="stat-label">Glycaemic Index</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">9g</div>
+        <div class="stat-label">Fibre per 100g</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">11g</div>
+        <div class="stat-label">Protein per 100g</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label">Real People, Real Results</div>
+    <h2 class="section-title">What our customers say</h2>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"Switched from wheat atta a year ago. My bloating is gone, my energy is better, and honestly the rotis taste incredible. Never going back."</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">P</div>
+          <div>
+            <div class="reviewer-name">Priya Sharma</div>
+            <div class="reviewer-location">Bangalore · Verified Purchase</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"My diabetic father now eats rotis without guilt. The difference in blood sugar readings has been remarkable. MilletPure is genuinely life-changing."</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div>
+            <div class="reviewer-name">Rahul Mehta</div>
+            <div class="reviewer-location">Mumbai · Verified Purchase</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"Celiac disease meant I had to give up so much. MilletPure gave me back the joy of proper home-cooked food. The quality and freshness is outstanding."</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div>
+            <div class="reviewer-name">Ananya Krishnan</div>
+            <div class="reviewer-location">Chennai · Verified Purchase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-label">The Process</div>
+  <h2 class="section-title">Farm to flour in <em>4 steps</em></h2>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🌾</div>
+      <div class="step-title">Sourced from Farms</div>
+      <div class="step-desc">We partner directly with small millet farmers across Rajasthan, MP, and Karnataka for the finest grains.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">⚙️</div>
+      <div class="step-title">Stone-Milled Cold</div>
+      <div class="step-desc">Ground slowly on traditional stone mills to preserve heat-sensitive nutrients, enzymes, and natural flavour.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">📦</div>
+      <div class="step-title">Packed & Sealed</div>
+      <div class="step-desc">Sealed in eco-friendly, resealable kraft pouches that lock in freshness with zero plastic waste.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚚</div>
+      <div class="step-title">Delivered to You</div>
+      <div class="step-desc">Express delivery across India within 3–5 days. Free shipping on orders above ₹499.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label">Join 10,000+ Happy Households</div>
+    <h2 class="cta-title">Start your <em>healthier</em><br/>kitchen today</h2>
+    <p class="cta-sub">Get 15% off your first order and early access to new varieties when you subscribe to our newsletter.</p>
+    <div class="email-form">
+      <input type="email" class="email-input" placeholder="Your email address" />
+      <button class="email-submit">Get 15% Off</button>
+    </div>
+    <p style="font-size:0.78rem; color:var(--muted);">No spam. Unsubscribe anytime. 🌿</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Millet<span>Pure</span></div>
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Our Story</a>
+      <a href="#">FAQs</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 MilletPure. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for benefit items
+  const items = document.querySelectorAll('.benefit-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.2 });
+  items.forEach(item => observer.observe(item));
+
+  // Add to cart feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const original = this.textContent;
+      this.textContent = '✓ Added!';
+      this.style.background = '#6B7C5C';
+      setTimeout(() => {
+        this.textContent = original;
+        this.style.background = '';
+      }, 1800);
+    });
+  });
+
+  // Email form
+  document.querySelector('.email-submit').addEventListener('click', function() {
+    const input = document.querySelector('.email-input');
+    if (input.value.includes('@')) {
+      this.textContent = '✓ You\'re in!';
+      this.style.background = '#6B7C5C';
+      input.value = '';
+      setTimeout(() => {
+        this.textContent = 'Get 15% Off';
+        this.style.background = '';
+      }, 3000);
+    } else {
+      input.style.border = '1.5px solid #B85C38';
+      setTimeout(() => input.style.border = '', 1500);
+    }
+  });
+
+  // Smooth nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 30 ? '0 4px 30px rgba(61,43,31,0.08)' : 'none';
+  });
+</script>
+</body>
+</html>
